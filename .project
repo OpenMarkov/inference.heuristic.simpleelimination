@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name>org.openmarkov.inference.heuristic.simpleelimination</name>
+	<name>org.openmarkov.inference.heuristic.simpleElimination</name>
 	<comment></comment>
 	<projects>
 	</projects>
