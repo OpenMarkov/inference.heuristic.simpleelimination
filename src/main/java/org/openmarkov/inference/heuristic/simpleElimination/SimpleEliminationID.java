@@ -1,4 +1,4 @@
-package org.openmarkov.inference.heuristic.simpleelimination;
+package org.openmarkov.inference.heuristic.simpleElimination;
 
 import java.util.ArrayList;
 
