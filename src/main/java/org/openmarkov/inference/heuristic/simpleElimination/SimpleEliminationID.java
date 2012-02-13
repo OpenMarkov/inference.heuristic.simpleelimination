@@ -73,11 +73,11 @@ public class SimpleEliminationID extends EliminationHeuristic {
         }
     }
     
-	public void undoableEditWillHappen(PNUndoableEditEvent event)
+	public void undoableEditWillHappen(UndoableEditEvent event)
 			throws ConstraintViolationException, CanNotDoEditException {
 	}
 
-	public void undoEditHappened(PNUndoableEditEvent event) {
+	public void undoEditHappened(UndoableEditEvent event) {
 	}
 
     public String toString() {

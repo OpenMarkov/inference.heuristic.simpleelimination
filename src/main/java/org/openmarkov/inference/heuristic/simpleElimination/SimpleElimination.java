@@ -12,7 +12,8 @@ package org.openmarkov.inference.heuristic.simpleElimination;
 
 import java.util.ArrayList;
 
-import org.openmarkov.core.action.PNUndoableEditEvent;
+import javax.swing.event.UndoableEditEvent;
+
 import org.openmarkov.core.exception.CanNotDoEditException;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.inference.heuristic.EliminationHeuristic;
@@ -56,11 +57,11 @@ public class SimpleElimination extends EliminationHeuristic {
 		return bestNode.getVariable();
 	}
 
-	public void undoableEditWillHappen(PNUndoableEditEvent event)
+	public void undoableEditWillHappen(UndoableEditEvent event)
 			throws ConstraintViolationException, CanNotDoEditException {
 	}
 
-	public void undoEditHappened(PNUndoableEditEvent event) {
+	public void undoEditHappened(UndoableEditEvent event) {
 		// TODO Auto-generated method stub
 		
 	}
