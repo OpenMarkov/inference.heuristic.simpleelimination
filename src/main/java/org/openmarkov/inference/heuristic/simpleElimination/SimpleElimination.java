@@ -31,7 +31,7 @@ public class SimpleElimination extends EliminationHeuristic {
 	/** @param probNet
 	 * @param queryVariables */
 	public SimpleElimination(ProbNet probNet, 
-			ArrayList<Variable> queryVariables) {
+			ArrayList<ArrayList<Variable>> queryVariables) {
 		super(probNet, queryVariables);
 	}
 
@@ -43,12 +43,14 @@ public class SimpleElimination extends EliminationHeuristic {
 	public Variable getVariableToDelete() {
 		ProbNode bestNode = null;
 		int numNeighborsBestNode = Integer.MAX_VALUE;
-		for (Variable variable : variablesToEliminate) {
-			ProbNode node = probNet.getProbNode(variable);
-			int numSiblings = node.getNode().getNumSiblings();
-			if (numSiblings < numNeighborsBestNode) {
-				bestNode = (ProbNode)node;
-				numNeighborsBestNode = numSiblings; 
+		for (ArrayList<Variable> array : variablesToEliminate) {
+			for (Variable variable : array) {
+				ProbNode node = probNet.getProbNode(variable);
+				int numSiblings = node.getNode().getNumSiblings();
+				if (numSiblings < numNeighborsBestNode) {
+					bestNode = (ProbNode)node;
+					numNeighborsBestNode = numSiblings; 
+				}
 			}
 		}
 		if (bestNode == null) {
