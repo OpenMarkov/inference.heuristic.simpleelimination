@@ -36,27 +36,32 @@ public class SimpleElimination extends EliminationHeuristic {
 	}
 
 	@Override
-	/** This method returns the <code>ProbNode</code> that fulfils the rule 
+	/** This method returns the <code>ProbNode</code> that fulfills the rule 
 	 * defined in the heuristic: It chooses the node with less neighbors
 	 * @see openmarkov.inference.CanoMoralElimination#getNextNodeToDelete()
 	 * @see openmarkov.inference.EliminationHeuristic#getNodeToDelete() */
 	public Variable getVariableToDelete() {
 		ProbNode bestNode = null;
+		boolean foundVariableToEliminate=false;
+		Variable variableToEliminate;
 		int numNeighborsBestNode = Integer.MAX_VALUE;
-		for (ArrayList<Variable> array : variablesToEliminate) {
-			for (Variable variable : array) {
-				ProbNode node = probNet.getProbNode(variable);
-				int numSiblings = node.getNode().getNumSiblings();
-				if (numSiblings < numNeighborsBestNode) {
-					bestNode = (ProbNode)node;
-					numNeighborsBestNode = numSiblings; 
+		for (int i=variablesToEliminate.size()-1;i>=0&&!foundVariableToEliminate;i--) {
+			ArrayList<Variable> array = variablesToEliminate.get(i);
+			if (array.size()>0){
+				for (Variable variable : array) {
+					ProbNode node = probNet.getProbNode(variable);
+					int numSiblings = node.getNode().getNumSiblings();
+					if (numSiblings < numNeighborsBestNode) {
+						bestNode = node;
+						numNeighborsBestNode = numSiblings;
+						
+					}
 				}
+				foundVariableToEliminate = true;
 			}
 		}
-		if (bestNode == null) {
-			return null;
-		}
-		return bestNode.getVariable();
+		variableToEliminate = foundVariableToEliminate?bestNode.getVariable():null;
+		return variableToEliminate;
 	}
 
 	public void undoableEditWillHappen(UndoableEditEvent event)
