@@ -42,25 +42,30 @@ public class SimpleElimination extends EliminationHeuristic {
 	 * @see openmarkov.inference.EliminationHeuristic#getNodeToDelete() */
 	public Variable getVariableToDelete() {
 		ProbNode bestNode = null;
-		boolean foundVariableToEliminate=false;
+		boolean foundVariableToEliminate = false;
 		Variable variableToEliminate;
 		int numNeighborsBestNode = Integer.MAX_VALUE;
-		for (int i=variablesToEliminate.size()-1;i>=0&&!foundVariableToEliminate;i--) {
+		for (int i = variablesToEliminate.size() - 1; i >= 0
+				&& !foundVariableToEliminate; i--) {
 			ArrayList<Variable> array = variablesToEliminate.get(i);
-			if (array.size()>0){
+			if (array.size() > 0) {
 				for (Variable variable : array) {
 					ProbNode node = probNet.getProbNode(variable);
-					int numSiblings = node.getNode().getNumSiblings();
-					if (numSiblings < numNeighborsBestNode) {
-						bestNode = node;
-						numNeighborsBestNode = numSiblings;
-						
+					if (node != null) {
+						int numSiblings = node.getNode().getNumSiblings();
+						if (numSiblings < numNeighborsBestNode) {
+							bestNode = node;
+							numNeighborsBestNode = numSiblings;
+							foundVariableToEliminate = true;
+
+						}
 					}
 				}
-				foundVariableToEliminate = true;
+				
 			}
 		}
-		variableToEliminate = foundVariableToEliminate?bestNode.getVariable():null;
+		variableToEliminate = foundVariableToEliminate ? bestNode.getVariable()
+				: null;
 		return variableToEliminate;
 	}
 
