@@ -11,6 +11,7 @@ package org.openmarkov.inference.heuristic.simpleElimination;
 
 
 import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.event.UndoableEditEvent;
 
@@ -31,7 +32,7 @@ public class SimpleElimination extends EliminationHeuristic {
 	/** @param probNet
 	 * @param queryVariables */
 	public SimpleElimination(ProbNet probNet, 
-			ArrayList<ArrayList<Variable>> queryVariables) {
+			List<List<Variable>> queryVariables) {
 		super(probNet, queryVariables);
 	}
 
@@ -47,7 +48,7 @@ public class SimpleElimination extends EliminationHeuristic {
 		int numNeighborsBestNode = Integer.MAX_VALUE;
 		for (int i = variablesToEliminate.size() - 1; i >= 0
 				&& !foundVariableToEliminate; i--) {
-			ArrayList<Variable> array = variablesToEliminate.get(i);
+			List<Variable> array = variablesToEliminate.get(i);
 			if (array.size() > 0) {
 				for (Variable variable : array) {
 					ProbNode node = probNet.getProbNode(variable);
