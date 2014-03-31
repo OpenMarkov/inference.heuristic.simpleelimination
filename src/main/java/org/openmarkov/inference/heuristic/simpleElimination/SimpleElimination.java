@@ -19,7 +19,7 @@ import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.inference.heuristic.EliminationHeuristic;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 
 /**
@@ -45,12 +45,12 @@ public class SimpleElimination extends EliminationHeuristic {
      * @see openmarkov.inference.CanoMoralElimination#getNextNodeToDelete()
      * @see openmarkov.inference.EliminationHeuristic#getNodeToDelete() */
     public Variable getVariableToDelete() {
-        ProbNode bestNode = null;
+        Node bestNode = null;
         int numNeighborsBestNode = Integer.MAX_VALUE;
         for (int i = nodesToEliminate.size() - 1; i >= 0 && bestNode == null; i--) {
-            for (ProbNode node : nodesToEliminate.get(i)) {
+            for (Node node : nodesToEliminate.get(i)) {
                 if (node != null) {
-                    int numSiblings = node.getNode().getNumSiblings();
+                    int numSiblings = node.getNumSiblings();
                     if (numSiblings < numNeighborsBestNode) {
                         bestNode = node;
                         numNeighborsBestNode = numSiblings;
