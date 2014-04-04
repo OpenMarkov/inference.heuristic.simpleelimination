@@ -23,7 +23,7 @@ import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 
 /**
- * This heuristic chooses a <code>ProbNode</code> to eliminate. The rule is:
+ * This heuristic chooses a <code>Node</code> to eliminate. The rule is:
  * Choose the node with fewer neighbors.
  * 
  * @author manuel
@@ -40,7 +40,7 @@ public class SimpleElimination extends EliminationHeuristic {
     }
 
     @Override
-    /** This method returns the <code>ProbNode</code> that fulfils the rule 
+    /** This method returns the <code>Node</code> that fulfils the rule 
      * defined in the heuristic: It chooses the node with less neighbours
      * @see openmarkov.inference.CanoMoralElimination#getNextNodeToDelete()
      * @see openmarkov.inference.EliminationHeuristic#getNodeToDelete() */
