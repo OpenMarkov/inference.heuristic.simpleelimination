@@ -7,7 +7,6 @@
 
 package org.openmarkov.inference.heuristic.simpleElimination;
 
-import org.openmarkov.core.exception.CanNotDoEditException;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.WrongCriterionException;
@@ -58,11 +57,10 @@ public class SimpleElimination extends EliminationHeuristic {
 	}
 
 	@Override public void undoableEditWillHappen(UndoableEditEvent event)
-			throws ConstraintViolationException, CanNotDoEditException, NonProjectablePotentialException,
+			throws ConstraintViolationException, NonProjectablePotentialException,
 			WrongCriterionException {
 		// TODO Auto-generated method stub
-
-	}
+}
 
 	@Override public void undoEditHappened(UndoableEditEvent event) {
 		// TODO Auto-generated method stub
