@@ -28,8 +28,8 @@ import java.util.List;
 public class SimpleElimination extends EliminationHeuristic {
 
 	/**
-	 * @param probNet
-	 * @param queryVariables
+	 * @param probNet probNet
+	 * @param queryVariables queryVariables
 	 */
 	public SimpleElimination(ProbNet probNet, List<List<Variable>> queryVariables) {
 		super(probNet, queryVariables);
